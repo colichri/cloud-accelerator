@@ -53,3 +53,9 @@ def list_my_bookings():
 def create_event(data: Event):
     events.append(data)
     return data
+
+@app.delete("/events/{event_id}")
+def delete_event(event_id: int):
+    event = events[event_id]
+    events.pop(event_id)
+    return {"deleted": event}
