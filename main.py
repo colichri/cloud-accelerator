@@ -17,7 +17,9 @@ def listEvents():
 
 @app.get("/events/{event_id}/book")
 def bookTicket(event_id: int):
-    #TODO implement error if event id out of bounds
+    if event_id <0 or event_id>= len(events):
+        raise HTTPException(status_code=409, detail="Event not found")
+
     bookedEvent = events[event_id]
     if bookedEvent["availableTickets"] <=0:
         raise HTTPException(status_code=409, detail="Event sold out")
