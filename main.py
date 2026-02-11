@@ -9,6 +9,6 @@ events = [
 
 app = FastAPI()
 
-@app.get("/")
-async def hello():
-    return {"message": "Hello world"}
+@app.get("/events/")
+async def listEvents():
+    return events
