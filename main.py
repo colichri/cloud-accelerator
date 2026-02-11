@@ -16,6 +16,10 @@ class Event(BaseModel):
     eventDate: str
     ticketsBooked: int
 
+class AmountTickets(BaseModel):
+    name: str
+    ticketsBooked: int
+
 app = FastAPI()
 
 @app.get("/events/")
@@ -59,3 +63,8 @@ def delete_event(event_id: int):
     event = events[event_id]
     events.pop(event_id)
     return {"deleted": event}
+
+@app.get("/events/{event_id}/ticketsBooked", response_model=AmountTickets)
+def get_amount_tickets(event_id: int):
+    event = events[event_id]
+    return event
