@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 events = [
     {"name": "Event1", "availableTickets": 100, "eventDate": "01.01.2001", "ticketsBooked": 0},
@@ -8,6 +9,12 @@ events = [
 ]
 
 my_booked_events = []
+
+class Event(BaseModel):
+    name: str
+    availableTickets: int
+    eventDate: str
+    ticketsBooked: int
 
 app = FastAPI()
 
@@ -41,3 +48,8 @@ def bookTicket(event_id: int):
 @app.get("/my-bookings")
 def list_my_bookings():
     return my_booked_events
+
+@app.post("/events")
+def create_event(data: Event):
+    events.append(data)
+    return data
